@@ -85,6 +85,14 @@ extern void* corHashItemLookup(CorHashTable* hashTable, const char* itemName);
 
 // -----------------------------------------------------------------------------
 //
+// corHashItemLookupWithCode - the lookup with itemName's hash code (the table's hash function's) already computed
+//
+extern void* corHashItemLookupWithCode(CorHashTable* hashTable, const char* itemName, unsigned int hashCode);
+
+
+
+// -----------------------------------------------------------------------------
+//
 // corHashItemRemove - remove an item from the hash table
 //
 extern int corHashItemRemove(CorHashTable* hashTable, const char* itemName);

@@ -94,19 +94,13 @@ int corHashItemAdd(CorHashTable* hashTableP, const char* itemName, void* itemDat
 
 // -----------------------------------------------------------------------------
 //
-// corHashItemLookup
+// corHashItemLookupWithCode - the lookup with the item's hash code already computed (the table's own hash function's
+// code for itemName): a caller looking one name up in several tables with the same function hashes it once
 //
-void* corHashItemLookup(CorHashTable* hashTableP, const char* itemName)
+void* corHashItemLookupWithCode(CorHashTable* hashTableP, const char* itemName, unsigned int hashCode)
 {
-  unsigned int    hashCode;
-  unsigned int    slot;
+  unsigned int      slot = (hashTableP->mask != 0) ? (hashCode & hashTableP->mask) : (hashCode % hashTableP->arraySize);
   CorHashListItem*  itemP;
-
-  // Compute hash code once
-  hashCode = hashTableP->hashCodeFunction(itemName);
-
-  // Get slot using bitmask if power-of-2, otherwise modulo
-  slot = (hashTableP->mask != 0) ? (hashCode & hashTableP->mask) : (hashCode % hashTableP->arraySize);
 
   for (itemP = hashTableP->array[slot]; itemP != NULL; itemP = itemP->next)
   {
@@ -119,6 +113,17 @@ void* corHashItemLookup(CorHashTable* hashTableP, const char* itemName)
   }
 
   return NULL;
+}
+
+
+
+// -----------------------------------------------------------------------------
+//
+// corHashItemLookup
+//
+void* corHashItemLookup(CorHashTable* hashTableP, const char* itemName)
+{
+  return corHashItemLookupWithCode(hashTableP, itemName, hashTableP->hashCodeFunction(itemName));
 }
 
 
