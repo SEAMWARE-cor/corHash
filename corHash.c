@@ -23,10 +23,13 @@
 
 // -----------------------------------------------------------------------------
 //
-// corHashTableCreate -
+// corHashTableCreate - NULL if out of memory, or slots < 1
 //
 CorHashTable* corHashTableCreate(CorAlloc* kaP, CorHashCodeFunction hashFunction, CorHashCompareFunction compareFunction, int slots)
 {
+  if (unlikely(slots < 1))
+    return NULL;
+
   CorHashTable* hashTableP = (CorHashTable*) ((kaP != NULL)? corAlloc(kaP, sizeof(CorHashTable)) : malloc(sizeof(CorHashTable)));
 
   if (unlikely(hashTableP == NULL))
