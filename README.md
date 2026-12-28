@@ -51,7 +51,7 @@ CorHashTable* corHashTableCreate(
 );
 ```
 
-Creates a new hash table. Returns NULL on allocation failure.
+Creates a new hash table. Returns NULL on allocation failure, and for `slots` < 1.
 
 **Performance tip**: Use a power-of-2 value for `slots` (e.g., 64, 128, 256) to enable fast bitmask-based slot calculation instead of modulo.
 
@@ -123,9 +123,24 @@ The library includes several optimizations for speed:
 ## Building
 
 ```bash
-make          # the library, and obj/debug/corHashTest - a smoke test, never installed
+make          # the library
 make clean    # remove build artifacts
 ```
+
+## Unit tests
+
+```sh
+make test                  # build and run them: obj/<build>/corHashTest
+make test T=<text>         # only those with the text in their name (<file>.<test>)
+make test-san              # under the address and undefined-behaviour sanitizers
+make test-valgrind         # under valgrind: an error or a leak fails the test it is in
+make coverage              # the lines of each source file, and how many of them the tests ran
+make arm64-test            # built for aarch64, run under QEMU
+```
+
+The tests are in `test/`, on corBase's runner (corBase's README, "Unit tests"); `test/mocks.h` has the functions a test can
+replace. They link the sibling libraries (`../corAlloc`, `../corBase`), built. CI runs all of this for every pull request, on x86-64 and ARM, and the
+tests on macOS.
 
 ## Usage Example
 
