@@ -61,7 +61,7 @@ typedef struct CorHashTable
 
 // -----------------------------------------------------------------------------
 //
-// corHashTableCreate
+// corHashTableCreate - NULL if out of memory, or slots < 1
 //
 extern CorHashTable* corHashTableCreate(CorAlloc* kaP, CorHashCodeFunction hashFunction, CorHashCompareFunction compareFunction, int slots);
 
