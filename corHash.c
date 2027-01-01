@@ -10,6 +10,7 @@
 #include <stdlib.h>                                    // malloc, NULL
 #include <string.h>                                    // memset
 
+#include "corBase/corMemory.h"                         // corMalloc
 #include "corAlloc/corAlloc.h"                         // corAlloc
 
 #include "corHash/corHash.h"                           // Own interface
@@ -30,12 +31,12 @@ CorHashTable* corHashTableCreate(CorAlloc* kaP, CorHashCodeFunction hashFunction
   if (unlikely(slots < 1))
     return NULL;
 
-  CorHashTable* hashTableP = (CorHashTable*) ((kaP != NULL)? corAlloc(kaP, sizeof(CorHashTable)) : malloc(sizeof(CorHashTable)));
+  CorHashTable* hashTableP = (CorHashTable*) ((kaP != NULL)? corAlloc(kaP, sizeof(CorHashTable)) : corMalloc(sizeof(CorHashTable)));
 
   if (unlikely(hashTableP == NULL))
     return NULL;
 
-  hashTableP->array = (CorHashListItem**) ((kaP != NULL)? corAlloc(kaP, slots * sizeof(CorHashListItem*)) : malloc(slots * sizeof(CorHashListItem*)));
+  hashTableP->array = (CorHashListItem**) ((kaP != NULL)? corAlloc(kaP, slots * sizeof(CorHashListItem*)) : corMalloc(slots * sizeof(CorHashListItem*)));
   if (unlikely(hashTableP->array == NULL))
   {
     if (kaP == NULL)
@@ -72,7 +73,7 @@ int corHashItemAdd(CorHashTable* hashTableP, const char* itemName, void* itemDat
   if (hashTableP->kallocP != NULL)
     itemP = (CorHashListItem*) corAlloc(hashTableP->kallocP, sizeof(CorHashListItem));
   else
-    itemP = (CorHashListItem*) malloc(sizeof(CorHashListItem));
+    itemP = (CorHashListItem*) corMalloc(sizeof(CorHashListItem));
 
   if (unlikely(itemP == NULL))
     return -1;
